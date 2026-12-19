@@ -1,0 +1,6 @@
+# Reproducible tests
+Install backend requirements, then run `cd backend && python -m unittest -v test_server`. Tests use synthetic fixtures only; never evidence of physical deployment.
+
+Browser manual acceptance: open index.html; verify synthetic label and updating chart; pause and verify demand stops changing; resume and inject anomaly (expect incident after next tick); lower threshold below current load and observe rule transition; toggle first device and check offline; change tariff and baseline and check projected savings; export CSV and verify mode column; register a duplicate and invalid ID (expect rejection); switch physical mode with no gateway (expect no connected devices); resize to mobile width. Hover chart for sample value. Verify separate histories on mode switching.
+
+Gateway integration: configure test-only credentials, POST fixture via curl to /telemetry with bearer token; verify /devices with read token, invalid credentials rejected, and offline after 30 seconds. Repeat with MQTT and WebSocket using the payload in HARDWARE.md. Test fixture traffic is not genuine physical telemetry. For hardware acceptance use actual meter readings, compare with calibrated reference, document device model, firmware, dates and errors, and test disconnection. Browser and transport end-to-end tests have not been executed in this build environment.

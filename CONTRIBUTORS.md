@@ -1,0 +1,2 @@
+# Contributors and provenance
+Initial source and documentation generated with ChatGPT (OpenAI) in response to user-provided requirements. No individual human engineering contribution or authorship history is asserted. Repository maintainer should identify themselves only after reviewing and accepting the work. Record subsequent human contributions through commits, pull requests, issue references and reproducible test evidence. Disclose AI assistance in relevant changes. Do not backdate or invent contributors.
