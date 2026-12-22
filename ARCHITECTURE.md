@@ -1,6 +1,16 @@
-# Architecture and analytical methods
-Browser maintains separate in-memory maps, histories and logs for simulation and physical mode. Gateway accepts HTTP, MQTT over TLS and WebSocket messages, validates device ID, shared secret and bounded finite measurements, timestamps on receipt and exposes a bearer-protected HTTP read endpoint. Browser polls every two seconds. A device is online for 30 seconds after accepted telemetry. Authentication proves possession of a secret, not sensor provenance; authorized operators must verify physical sources. No durable storage, replay protection, device provisioning UI, production TLS termination or multi-tenant authorization is included.
+# IntelliEnergy AI — System architecture
 
-Power in kW = sum of online device watts / 1000. Energy integrates adjacent demand samples by trapezoidal rule: (P1+P2)/2 × elapsed hours; gaps over six minutes are skipped. First sample establishes baseline time. Estimated cost = kWh × tariff. Simulation current = watts / volts (unity power factor assumption). Physical measurements must supply real power from a meter. Summed current is descriptive, not a circuit loading calculation.
+Version scope: v1.0 prototype | Documentation review: 22 December 2026
 
-Anomaly: compare current demand with preceding up to 30 samples, minimum 10; flag absolute deviation exceeding max(3 population standard deviations, 0.25 kW). Forecast: ordinary least squares regression of demand on sample index, last 30 samples; extrapolate five samples, clamp at zero. Irregular physical sampling means forecast is not a fixed time horizon. No trained ML model or validated forecast accuracy is claimed. Projected monthly savings = max(0, baseline kW − current kW) × 720 hours × tariff, assuming constant comparable loads. Rule logs on transition above threshold. No causal savings attribution.
+Source basis: https://github.com/Zspak27/intellienergy-ai/blob/main/index.html. Static review only; runtime tests and applicant authorship are not established by this document.
+
+```mermaid
+flowchart TD
+ S[Synthetic devices] --> M[Simulation state]
+ G[External gateway: GET /devices] -.-> P[Physical state]
+ M --> A[Aggregation and analytics]
+ P --> A
+ A --> D[Dashboard and advisory logs]
+ A --> C[CSV export]
+```
+The browser holds separate state objects for simulation and physical mode. The simulation clock advances one minute per tick, with a two-second scheduler. Three initial simulated devices represent HVAC, lighting and motor loads. The physical branch polls an external HTTP gateway using a bearer token; the gateway itself is not present in the reviewed public file listing. No direct MQTT or WebSocket client is implemented in this HTML. Canvas draws demand history and forecast. No persistent database or physical switching is implemented.
